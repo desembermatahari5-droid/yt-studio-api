@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: yt-studio-api
+    runtime: python
+    plan: free
+    buildCommand: echo "tidak ada dependensi"
+    startCommand: python server.py
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.3
+      - key: APP_API_KEY
+        generateValue: true
+      - key: CLIENT_SECRET_JSON
+        sync: false
